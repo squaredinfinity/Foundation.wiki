@@ -32,7 +32,7 @@ All locks provide both synchronous and asynchronous means of acquireing the lock
 Asynchronous locks do not use CPU time when waiting for lock acquisition. This may improve general performance of your application by limiting the number of idle threads and spin waits.
 
 Available locks are:
-- **AsyncLock** - asynchronous mutex which allows a single concurrent read or a single write.
+- **[AsyncLock](Threading-%E2%96%AA-Locks-%E2%96%AA-Async-Lock)** - asynchronous mutex which allows a single concurrent read or a single write.
 - **AsyncReaderWriterLock** - asynchronous reader/writer lock which allows multiple concurrent reads or a single write.
 
 ### Recursion
