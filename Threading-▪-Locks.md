@@ -1,4 +1,4 @@
-Locks library for .Net
+Threading Locks library for .Net
 Includes implementations of several async lock patterns.
 
 # Getting Started
