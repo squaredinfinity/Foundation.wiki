@@ -1,5 +1,5 @@
 # AsyncLock
-AsyncLock provides exclusive access to critical secion of code. Only one thread can acquire AsyncLock at a time:
+AsyncLock provides an exclusive access to critical section of code. Only one thread can acquire AsyncLock at a time:
 
     readonly IAsyncLock Lock = new AsyncLock();
     
