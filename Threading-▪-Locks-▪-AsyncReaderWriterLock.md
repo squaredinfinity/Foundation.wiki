@@ -9,7 +9,7 @@ AsyncReaderWriterLock provides an exclusive access to critical section of code. 
         //  no other thread will have concurrent access to this critical section
 
         // it is safe to use async code inside critical section
-        Task.Delay(500);
+        await Task.Delay(500);
 
         // but be careful, you may now be on a different thread than thread which acquired the lock in a first place.
     }
