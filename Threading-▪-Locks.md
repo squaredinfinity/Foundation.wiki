@@ -1,9 +1,7 @@
-# Threading ▪ Locks
-
 Locks library for .Net
 Includes implementations of several async lock patterns.
 
-## Getting Started
+# Getting Started
 Install the [NuGet package](http://www.nuget.org/packages/SquaredInfinity.Threading.Locks).
 
     using SquaredInfinity.Threading.Locks;
@@ -21,7 +19,7 @@ Install the [NuGet package](http://www.nuget.org/packages/SquaredInfinity.Thread
 
     // lock is released outside of using statement
 
-##  API Overview
+#  API Overview
 
 All locks provide means of getting a disposable **lock acquisition**. The lock will be held until lock acquisition is disposed.
 
@@ -35,7 +33,7 @@ Available locks are:
 - **[AsyncLock](Threading-%E2%96%AA-Locks-%E2%96%AA-Async-Lock)** - asynchronous mutex which allows a single concurrent read or a single write.
 - **AsyncReaderWriterLock** - asynchronous reader/writer lock which allows multiple concurrent reads or a single write.
 
-### Recursion
+## Recursion
 Recursive (reentrant) locks allow same thread to acquire same lock multiple times.
 
 Non-Recursive locks will fail to acquire same lock on the same thread more than once.
@@ -44,7 +42,7 @@ All locks are non-recursive by default but do allow recursive mode if needed.
 
 It is much easier to write a dead-locking code using recursive locks so extra care must be taken with that approach.
 
-### Lock Acquisition
+## Lock Acquisition
 Disposable **ILockAcquisition** will hold the lock in place until it is disposed. ILockAcqusition exposes **IsLockHeld** property which indicates if lock has been acquired succesfully. In some cases lock may not be acquired (e.g. when CancellationToken associated with acquisition has been cancelled, or timeout has expired).
 
 It is possible to acquire multiple locks asynchronously:
@@ -60,7 +58,7 @@ It is possible to acquire multiple locks asynchronously:
 
     Assert.IsTrue(all_acquisitions.IsLockHeld);
 
-### Composite Locks
+## Composite Locks
 It is possible to specify child locks for a lock.
 For example, you may want to lock a whole branch of a tree, where each node in a tree has its own lock.
 In that locking one node will succeed only when all child locks have also been acquired:
@@ -86,7 +84,7 @@ In that locking one node will succeed only when all child locks have also been a
 
 If AsyncLock fails to acquire lock on any of its children, whole lock acquisition will fail and any locks acquired in the process will be released.
 
-### await
+## await
 .xxxAsync() methods can be used together with await keyword
     
     var _lock = new AsyncLock();
